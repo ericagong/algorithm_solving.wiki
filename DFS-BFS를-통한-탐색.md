@@ -1,13 +1,18 @@
-## DFS/BFS를 이용한 탐색
+## 더 학습해야 하는 부분 🤔 
+> 1. DFS/BFS 시간복잡도
+> 2. DFS를 이용한 순열/조합 구현(코드 눈감고도 칠 수 있을 수준으로!)
 
-### 탐색 keyword: `그래프`, `2차원 배열`, `최단 길이`
+
+## 🔍 DFS/BFS를 이용한 탐색
+
+### ✅ 탐색 keyword: `그래프`, `2차원 배열`, `최단 길이`
 > 1. 탐색(search)은 많은 양의 데이터 중 원하는 데이터를 찾는 유형의 문제.
 > 2. 탐색 문제는 주로 그래프, 트리 등의 자료구조 안에서 출제되며, 대표적인 탐색 알고리즘인 DFS/BFS를 통해 풀이해야 함.
 > 3. 일반적으로 DFS 대비 BFS가 성능이 좋기 때문에 BFS로 풀이하는 것이 좋음.
 > 4. 종료 조건이 명확한 경우 DFS(호출 시작점 명확), 종료 조건이 애매한 경우 BFS(호출 for문에서 여러번)
 > 5. 2차원 배열을 상하좌우로만 이동 가능한 그래프로 생각하고, DFS/BFS를 통해 탐색을 수행할 수 있음!
 
-### 스택 vs 큐
+### ✅ 스택 vs 큐
 
 |           | 스택                    | 큐                                                       |
 | --------- | ----------------------- | -------------------------------------------------------- |
@@ -16,8 +21,8 @@
 | 주사용처  | DFS(깊이 우선 탐색)     | BFS(너비 우선 탐색)                                      |
 | 삽입/삭제 | append(), pop()         | append(), popleft()                                      |
 
-## DFS vs BFS
-### 그래프
+## 🔍 DFS vs BFS 간략한 코드로 알아보자
+### ✅ 그래프
 > 그래프(Graph) = 노드(Node = Vertex) + 간선(Edge)
 - 간선으로 연결된 노드는 서로 adjacent(인접)하다고 표현.
 - 그래프 저장하는 자료 구조:
@@ -33,7 +38,7 @@
 | 인접 확인 시간       |   i, j 인접 확인 위해 matrix\[i]\[j] 만 확인 O(1)    | i, j 확인 위해 i번째 리스트 최악의 경우 전체 순회 O(k)                                        |
 
 
-### DFS(깊이 우선 탐색): 스택(리스트) + 재귀함수를 통해 구현, 스택 비면 종료. O(N)
+### ✅ DFS(깊이 우선 탐색): 스택(리스트) + 재귀함수를 통해 구현, 스택 비면 종료. O(N)
 - `DFS(Depth-First Search)`: 그래프에서 깊은 부분을 우선적으로 탐색하는 알고리즘
 	- 즉, 가장 먼 노드를 우선으로 탐색.
 - **DFS 알고리즘은 `스택` 자료구조 + `재귀함수`를 이용해 구현함.**
@@ -73,9 +78,9 @@ dfs(graph_li, 1, visited_li)
 ```
 
 
-### BFS(너비 우선 탐색): 큐(deque) 통해 구현. 큐 비면 종료. O(N)
+### ✅ BFS(너비 우선 탐색): `큐(deque)` 통해 구현. 큐 비면 종료. O(N)
 BFS(Breadth-First Search): 그래프에서 가까운 노드부터 탐색하는 알고리즘.
-- **BFS 알고리즘은 큐를 이용해 구현함.**
+- **BFS 알고리즘은 `큐`를 이용해 구현함.**
 > 1. 탐색 시작 노드를 큐에 삽입하고 방문 처리함.
 >    - 즉, 사전에 visited_li = \[False] * (길이) 로 초기화 필요.
 > 2. 큐에서 노드를 꺼내, 해당 노드의 인접 노드 중에서 방문하지 않은 노드를 모두 큐에 삽입
@@ -112,3 +117,26 @@ visited_li = [False] * len(graph_li)
 
 bfs(graph_li, 1, visited_li)
 ```
+
+## 👨‍💻 죽은 이론이 아니라 실제 풀이로!
+> - ☑️ solved, ✖️ not solved
+> - 난이도 ⭐ ~ ⭐⭐⭐⭐⭐ (주관적)
+> - 우선적으로 다시 풀어볼 문제 🥇 
+
+
+### ✅ DFS
+- ☑️ 🥇[음료수 얼려먹기](https://github.com/ericagong/algorithm_solving/issues/3) ⭐⭐⭐
+- ☑️ 🥇[연산자 끼워넣기](https://github.com/ericagong/algorithm_solving/issues/10) ⭐⭐⭐
+- ☑️ [감시피하기](https://github.com/ericagong/algorithm_solving/issues/10) ⭐⭐ 
+
+### ✅ BFS
+- ☑️ [미로탈출](https://github.com/ericagong/algorithm_solving/issues/4) ⭐
+- ☑️ [특정 거리의 도시찾기](https://github.com/ericagong/algorithm_solving/issues/5) ⭐
+- ✖️ 🥇[연구소](https://github.com/ericagong/algorithm_solving/issues/6) ⭐⭐⭐ 
+- ☑️ [경쟁적 전염](https://github.com/ericagong/algorithm_solving/issues/7) ⭐⭐
+- ☑️ [인구이동](https://github.com/ericagong/algorithm_solving/issues/11) ⭐⭐
+
+
+
+
+
